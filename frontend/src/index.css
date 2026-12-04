@@ -6,20 +6,20 @@
  */
 :root,
 :root[data-theme="dark"] {
-  --canvas: #0a0a0a;
-  --panel: #161616;
-  --panel-2: #1f1f1f;
-  --panel-3: #262626;
-  --line: #232323;
-  --line-strong: #2f2f2f;
-  --ink: #fafafa;
-  --ink-dim: #a3a3a3;
-  --ink-faint: #6f6f6f;
+  --canvas: #050505;
+  --panel: #0f0f0f;
+  --panel-2: #161616;
+  --panel-3: #1c1c1c;
+  --line: #22c55e33; /* 20% Green border */
+  --line-strong: #22c55e;
+  --ink: #e0e0e0;
+  --ink-dim: #909090;
+  --ink-faint: #404040;
   --dot-ok: #22c55e;
-  --accent-bg: #ededed;
-  --accent-fg: #0a0a0a;
-  --accent-bg-dark: #1f1f1f;
-  --accent-fg-dark: #ededed;
+  --accent-bg: #22c55e;
+  --accent-fg: #050505;
+  --accent-bg-dark: #161616;
+  --accent-fg-dark: #22c55e;
 }
 
 :root[data-theme="light"] {
@@ -65,7 +65,7 @@ body,
 
 body {
   margin: 0;
-  font-family: "Outfit Variable", "Outfit", system-ui, -apple-system, sans-serif;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   -webkit-font-smoothing: antialiased;
   user-select: none;
 }

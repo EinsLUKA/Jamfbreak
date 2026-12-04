@@ -20,15 +20,15 @@ export function ActionButton({
       whileHover={{ scale: 1.03 }}
       transition={{ type: "spring", stiffness: 420, damping: 26 }}
       className={cn(
-        "inline-flex h-10 cursor-pointer items-center justify-center rounded-lg",
-        "px-8 text-[15px] font-medium outline-none",
-        "transition-colors duration-200",
-        "focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+        "inline-flex h-10 cursor-pointer items-center justify-center rounded-sm",
+        "px-8 text-[14px] font-mono font-bold tracking-wider uppercase outline-none",
+        "transition-all duration-150 border border-emerald-500/30",
+        "focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
         "disabled:pointer-events-none disabled:opacity-40",
         variant === "primary" &&
-          "bg-accent-bg text-accent-fg hover:brightness-90",
+          "bg-emerald-500 text-black hover:bg-emerald-400 hover:shadow-[0_0_15px_rgba(34,197,94,0.4)]",
         variant === "secondary" &&
-          "bg-accent-bg-dark text-accent-fg-dark hover:brightness-75",
+          "bg-panel-2 text-emerald-400 border-emerald-500/50 hover:bg-emerald-500/10 hover:border-emerald-500",
         className,
       )}
       {...props}

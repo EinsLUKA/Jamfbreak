@@ -289,10 +289,11 @@ def _device_to_dict(d: device.DeviceInfo) -> dict:
 
 def main():
     api = GuiApi()
-    html_path = _write_html_file()
+    # Development mode: point to the running Vite dev server.
+    url = "http://localhost:5173"
     webview.create_window(
         title="Jamfbreak",
-        url="file:///" + str(html_path).replace("\\", "/"),
+        url=url,
         js_api=api,
         width=1080,
         height=620,
