@@ -1,29 +1,8 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
 import type { LogEntry } from "../types";
 import { cn } from "../lib/utils";
 import { IconButton } from "./IconButton";
 import { CopyIcon, RefreshIcon } from "./icons";
-
-/*
- * BlurReveal — per-word blur-in, from the supplied spec component:
- *   hidden:  blur(10px), translateY(20%), opacity 0
- *   visible: blur(0), translateY(0), opacity 1
- *   duration 1, ease [.25,.1,.25,1], children staggered 0.04s
- */
-const transition = { duration: 1, ease: [0.25, 0.1, 0.25, 1] as const };
-const variants = {
-  hidden: {
-    filter: "blur(10px)",
-    transform: "translateY(20%)",
-    opacity: 0,
-  },
-  visible: {
-    filter: "blur(0px)",
-    transform: "translateY(0%)",
-    opacity: 1,
-  },
-};
 
 const KIND_CLASS: Record<string, string> = {
   info: "text-emerald-500/80",
@@ -38,13 +17,11 @@ function timestamp() {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
-/** One console line, revealed word-by-word with the blur effect. */
+/** One console line with plain text, no fade animation. */
 function LogLine({ entry }: { entry: LogEntry }) {
   const words = String(entry.text ?? "").split(" ");
   return (
-    <motion.div
-      className="mb-1.5 flex items-start gap-2.5 pl-4 font-mono text-[13px] leading-6"
-    >
+    <div className="mb-1.5 flex items-start gap-2.5 pl-4 font-mono text-[13px] leading-6">
       <span className="text-emerald-600 mt-0.5 shrink-0 text-[12px]">
         {timestamp()}
       </span>
@@ -58,25 +35,18 @@ function LogLine({ entry }: { entry: LogEntry }) {
           {String(entry.tag ?? "")}
         </span>
       ) : null}
-      <motion.span
-        initial="hidden"
-        animate="visible"
-        transition={{ staggerChildren: 0.04 }}
-        className={cn(
-          "min-w-0 flex-wrap break-words",
-          KIND_CLASS[entry.kind] ?? KIND_CLASS.info,
-        )}
-      >
+      <span className={cn(
+        "min-w-0 flex-wrap break-words",
+        KIND_CLASS[entry.kind] ?? KIND_CLASS.info,
+      )}>
         {words.map((word, index) => (
           <Fragment key={index}>
-            <motion.span className="inline-block" transition={transition} variants={variants}>
-              {word}
-            </motion.span>
+            <span className="inline-block">{word}</span>
             {index < words.length - 1 && " "}
           </Fragment>
         ))}
-      </motion.span>
-    </motion.div>
+      </span>
+    </div>
   );
 }
 
